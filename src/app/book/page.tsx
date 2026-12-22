@@ -34,7 +34,7 @@ const FAQ_ITEMS: AccordionItem[] = [
 
 export default function BookPage() {
   const whatsappUrl =
-    "https://wa.me/6282179366767?text=Halo%20d%20Zain%20al%20Mansion%2C%20saya%20ingin%20mengetahui%20detail%20booking%20dan%20ketersediaan.";
+    "https://wa.me/6281375190508?text=Halo%20d%20Zain%20al%20Mansion%2C%20saya%20ingin%20mengetahui%20detail%20booking%20dan%20ketersediaan.";
 
   return (
     <div className="font-body text-on-surface antialiased bg-[#FAF9F9] min-h-screen flex flex-col justify-between">
@@ -98,7 +98,7 @@ export default function BookPage() {
                       rel="noreferrer"
                       className="text-primary font-semibold hover:text-tertiary transition-colors"
                     >
-                      +62 821-7936-6767
+                      +62 813-7519-0508 (Mirza)
                     </a>
                   </div>
 
@@ -107,10 +107,10 @@ export default function BookPage() {
                       Email
                     </span>
                     <a
-                      href="mailto:g4aproject@gmail.com"
+                      href="mailto:qu2mirza@gmail.com"
                       className="text-primary font-semibold hover:text-tertiary transition-colors break-all"
                     >
-                      g4aproject@gmail.com
+                      qu2mirza@gmail.com
                     </a>
                   </div>
                 </div>

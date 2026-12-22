@@ -2,6 +2,17 @@
 
 import { useEffect } from "react";
 import Link from "next/link";
+import {
+  ArrowRight,
+  BedDouble,
+  ChevronDown,
+  ExternalLink,
+  KeyRound,
+  Maximize2,
+  Star,
+  Waves,
+  Wifi,
+} from "lucide-react";
 import CanvasShader from "@/components/CanvasShader";
 import PublicNavbar from "@/components/PublicNavbar";
 import PublicFooter from "@/components/PublicFooter";
@@ -90,9 +101,7 @@ export default function PublicHomePage() {
         </div>
 
         <div className="absolute bottom-8 md:bottom-10 left-1/2 -translate-x-1/2 animate-bounce pointer-events-none">
-          <span className="material-symbols-outlined text-white text-4xl">
-            keyboard_arrow_down
-          </span>
+          <ChevronDown className="w-9 h-9 text-white" strokeWidth={1.75} />
         </div>
       </section>
 
@@ -111,18 +120,14 @@ export default function PublicHomePage() {
               Kamar per Unit
             </p>
           </div>
-          <div className="reveal bg-white p-6 rounded-2xl border border-outline/10 shadow-sm" style={{ transitionDelay: "200ms" }}>
-            <span className="material-symbols-outlined text-tertiary text-4xl mb-1">
-              pool
-            </span>
+          <div className="reveal bg-white p-6 rounded-2xl border border-outline/10 shadow-sm flex flex-col items-center justify-center" style={{ transitionDelay: "200ms" }}>
+            <Waves className="w-9 h-9 text-tertiary mb-1.5" strokeWidth={1.75} />
             <p className="font-label text-xs uppercase tracking-widest text-primary font-bold mt-1">
               Kolam Renang Outdoor
             </p>
           </div>
-          <div className="reveal bg-white p-6 rounded-2xl border border-outline/10 shadow-sm" style={{ transitionDelay: "300ms" }}>
-            <span className="material-symbols-outlined text-tertiary text-4xl mb-1">
-              key
-            </span>
+          <div className="reveal bg-white p-6 rounded-2xl border border-outline/10 shadow-sm flex flex-col items-center justify-center" style={{ transitionDelay: "300ms" }}>
+            <KeyRound className="w-9 h-9 text-tertiary mb-1.5" strokeWidth={1.75} />
             <p className="font-label text-xs uppercase tracking-widest text-primary font-bold mt-1">
               Private Stay
             </p>
@@ -220,10 +225,10 @@ export default function PublicHomePage() {
                   </p>
                   <div className="flex flex-wrap gap-4">
                     <div className="flex items-center gap-1.5 text-xs text-on-surface-variant font-bold">
-                      <span className="material-symbols-outlined text-base text-tertiary">bed</span> 2 Kamar
+                      <BedDouble className="w-4 h-4 text-tertiary" /> 2 Kamar
                     </div>
                     <div className="flex items-center gap-1.5 text-xs text-on-surface-variant font-bold">
-                      <span className="material-symbols-outlined text-base text-tertiary">square_foot</span> 240 m²
+                      <Maximize2 className="w-3.5 h-3.5 text-tertiary" /> 240 m²
                     </div>
                   </div>
                 </div>
@@ -268,10 +273,10 @@ export default function PublicHomePage() {
                   </p>
                   <div className="flex flex-wrap gap-4">
                     <div className="flex items-center gap-1.5 text-xs text-on-surface-variant font-bold">
-                      <span className="material-symbols-outlined text-base text-tertiary">bed</span> 2 Kamar
+                      <BedDouble className="w-4 h-4 text-tertiary" /> 2 Kamar
                     </div>
                     <div className="flex items-center gap-1.5 text-xs text-on-surface-variant font-bold">
-                      <span className="material-symbols-outlined text-base text-tertiary">square_foot</span> 280 m²
+                      <Maximize2 className="w-3.5 h-3.5 text-tertiary" /> 280 m²
                     </div>
                   </div>
                 </div>
@@ -314,7 +319,7 @@ export default function PublicHomePage() {
             className="inline-flex items-center gap-2 bg-primary text-on-primary font-label text-xs uppercase tracking-widest px-6 py-3 rounded-lg hover:bg-tertiary hover:text-white active:scale-95 transition-all duration-300 font-bold shadow-sm"
           >
             <span>LIHAT SEMUA FASILITAS &amp; ADD-ON</span>
-            <span className="material-symbols-outlined text-sm">arrow_forward</span>
+            <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
 
@@ -385,7 +390,7 @@ export default function PublicHomePage() {
             className="md:col-span-2 bg-primary p-8 md:p-10 flex flex-col justify-center text-on-primary reveal rounded-2xl shadow-sm"
             style={{ transitionDelay: "300ms" }}
           >
-            <span className="material-symbols-outlined text-4xl mb-4 text-tertiary">wifi</span>
+            <Wifi className="w-10 h-10 mb-4 text-tertiary" strokeWidth={1.75} />
             <h4 className="font-headline text-2xl md:text-3xl mb-3 font-bold text-white">
               Konektivitas Tinggi
             </h4>
@@ -413,7 +418,7 @@ export default function PublicHomePage() {
               className="inline-flex items-center gap-2 bg-primary text-on-primary font-label text-xs uppercase tracking-widest px-6 py-3 rounded-lg hover:bg-tertiary hover:text-white active:scale-95 transition-all duration-300 font-bold shadow-sm"
             >
               <span>BUKA FULL GALERI</span>
-              <span className="material-symbols-outlined text-sm">open_in_new</span>
+              <ExternalLink className="w-3.5 h-3.5" />
             </Link>
           </div>
 
@@ -517,15 +522,9 @@ export default function PublicHomePage() {
 
           <div className="flex gap-5 md:gap-gutter overflow-x-auto pb-6 no-scrollbar snap-x snap-mandatory -mx-5 px-5 sm:mx-0 sm:px-0">
             <div className="min-w-[88%] sm:min-w-[400px] md:min-w-[460px] bg-white p-7 md:p-12 snap-center reveal rounded-2xl border border-outline/10 shadow-sm">
-              <div className="flex text-tertiary mb-6">
-                {"★★★★★".split("").map((s, i) => (
-                  <span
-                    key={i}
-                    className="material-symbols-outlined text-amber-500"
-                    style={{ fontVariationSettings: "'FILL' 1" }}
-                  >
-                    star
-                  </span>
+              <div className="flex gap-0.5 text-tertiary mb-6">
+                {Array.from({ length: 5 }).map((_, i) => (
+                  <Star key={i} className="w-5 h-5 text-amber-500 fill-amber-500" />
                 ))}
               </div>
               <p className="font-body text-base text-on-surface mb-8 leading-relaxed font-medium">
@@ -540,15 +539,9 @@ export default function PublicHomePage() {
               className="min-w-[88%] sm:min-w-[400px] md:min-w-[460px] bg-white p-7 md:p-12 snap-center reveal rounded-2xl border border-outline/10 shadow-sm"
               style={{ transitionDelay: "200ms" }}
             >
-              <div className="flex text-tertiary mb-6">
-                {"★★★★★".split("").map((s, i) => (
-                  <span
-                    key={i}
-                    className="material-symbols-outlined text-amber-500"
-                    style={{ fontVariationSettings: "'FILL' 1" }}
-                  >
-                    star
-                  </span>
+              <div className="flex gap-0.5 text-tertiary mb-6">
+                {Array.from({ length: 5 }).map((_, i) => (
+                  <Star key={i} className="w-5 h-5 text-amber-500 fill-amber-500" />
                 ))}
               </div>
               <p className="font-body text-base text-on-surface mb-8 leading-relaxed font-medium">
@@ -563,15 +556,9 @@ export default function PublicHomePage() {
               className="min-w-[88%] sm:min-w-[400px] md:min-w-[460px] bg-white p-7 md:p-12 snap-center reveal rounded-2xl border border-outline/10 shadow-sm"
               style={{ transitionDelay: "400ms" }}
             >
-              <div className="flex text-tertiary mb-6">
-                {"★★★★★".split("").map((s, i) => (
-                  <span
-                    key={i}
-                    className="material-symbols-outlined text-amber-500"
-                    style={{ fontVariationSettings: "'FILL' 1" }}
-                  >
-                    star
-                  </span>
+              <div className="flex gap-0.5 text-tertiary mb-6">
+                {Array.from({ length: 5 }).map((_, i) => (
+                  <Star key={i} className="w-5 h-5 text-amber-500 fill-amber-500" />
                 ))}
               </div>
               <p className="font-body text-base text-on-surface mb-8 leading-relaxed font-medium">

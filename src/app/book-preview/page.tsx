@@ -251,7 +251,7 @@ export default function ReservationPage() {
               {rsvNumber}
             </div>
             <p className="font-body text-xs text-on-surface-variant leading-relaxed">
-              Tim butler d Zain al Mansion akan segera menghubungi Anda melalui WhatsApp (082179366767) untuk konfirmasi ketersediaan dan detail pembayaran.
+              Tim butler d Zain al Mansion akan segera menghubungi Anda melalui WhatsApp (+62 813-7519-0508 - Mirza) untuk konfirmasi ketersediaan dan detail pembayaran.
             </p>
             <button
               onClick={() => setSuccess(false)}
@@ -677,7 +677,7 @@ export default function ReservationPage() {
 
               <div>
                 <h4 className="font-bold text-primary text-sm mb-1">1. Reservasi</h4>
-                <p>Reservasi dapat dilakukan melalui Website resmi Villa d Zain Al Mansion, WhatsApp Business (082179366767), atau OTA resmi. Reservasi sah setelah data tamu lengkap dan pembayaran DP/pelunasan diterima.</p>
+                <p>Reservasi dapat dilakukan melalui Website resmi Villa d Zain Al Mansion, WhatsApp Business (+62 813-7519-0508 - Mirza), atau OTA resmi. Reservasi sah setelah data tamu lengkap dan pembayaran DP/pelunasan diterima.</p>
               </div>
 
               <div>

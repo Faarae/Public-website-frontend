@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { ChevronRight, Menu, X } from "lucide-react";
 
 interface PublicNavbarProps {
   activeSection?: string;
@@ -91,7 +92,7 @@ export default function PublicNavbar({ activeSection: explicitActive }: PublicNa
   return (
     <>
       <header
-        className={`fixed top-0 inset-x-0 z-50 w-full bg-[#FAF9F9]/92 backdrop-blur-xl border-b border-outline/10 transition-shadow duration-300 ${
+        className={`fixed top-0 inset-x-0 z-50 w-full bg-[#FAF9F9]/95 backdrop-blur-xl border-b border-outline/10 transition-shadow duration-300 ${
           scrolled || mobileMenuOpen ? "shadow-sm" : ""
         }`}
       >
@@ -133,9 +134,7 @@ export default function PublicNavbar({ activeSection: explicitActive }: PublicNa
             className="lg:hidden text-primary min-w-[44px] min-h-[44px] -mr-2 flex items-center justify-center rounded-lg hover:bg-primary/5 active:bg-primary/10 transition-colors"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
           >
-            <span className="material-symbols-outlined text-2xl">
-              {mobileMenuOpen ? "close" : "menu"}
-            </span>
+            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
         </nav>
 
@@ -159,9 +158,7 @@ export default function PublicNavbar({ activeSection: explicitActive }: PublicNa
                   }`}
                 >
                   <span>{item.label}</span>
-                  <span className="material-symbols-outlined text-base opacity-40">
-                    chevron_right
-                  </span>
+                  <ChevronRight className="w-4 h-4 opacity-40" />
                 </Link>
               ))}
               <Link

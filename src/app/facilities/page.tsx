@@ -2,6 +2,20 @@
 
 import React from "react";
 import Link from "next/link";
+import {
+  BedDouble,
+  Cake,
+  Car,
+  ChefHat,
+  ConciergeBell,
+  Flame,
+  Sofa,
+  Sparkles,
+  Utensils,
+  UtensilsCrossed,
+  Waves,
+  Wifi,
+} from "lucide-react";
 import PublicNavbar from "@/components/PublicNavbar";
 import PublicFooter from "@/components/PublicFooter";
 import SkeletonImage from "@/components/SkeletonImage";
@@ -11,37 +25,37 @@ export default function FacilitiesPage() {
     {
       title: "Outdoor Infinity Pool",
       desc: "Kolam renang outdoor privat dengan nuansa ketenangan di tengah kota Medan, cocok untuk bersantai di pagi dan malam hari.",
-      icon: "pool",
+      icon: Waves,
       image: "/villa.jpg",
     },
     {
       title: "Designer Kitchen & Dining",
       desc: "Dapur bersih modern lengkap dengan kompor induksi, kulkas, peralatan masak, dan kuliner set.",
-      icon: "restaurant",
+      icon: Utensils,
       image: "/dapur.jpeg",
     },
     {
       title: "Master Suite & Private Terrace",
       desc: "Kamar tidur mewah dengan kasur ukuran king, bantal empuk, dan akses langsung ke teras terbuka.",
-      icon: "bed",
+      icon: BedDouble,
       image: "/kamar atas.jpeg",
     },
     {
       title: "Poolside Lounge Suite",
       desc: "Ruang istirahat lantai bawah dengan pemandangan langsung ke kolam renang privat.",
-      icon: "weekend",
+      icon: Sofa,
       image: "/kamar bawah.jpeg",
     },
     {
       title: "Fiber Optic High-Speed Wi-Fi",
       desc: "Koneksi internet cepat terjangkau di seluruh area indoor & outdoor mansion.",
-      icon: "wifi",
+      icon: Wifi,
       image: "/villa.jpg",
     },
     {
       title: "Layanan Butler & Keamanan 24/7",
       desc: "Staf profesional yang siap melayani kebutuhan Anda sepanjang hari dengan privasi terjamin.",
-      icon: "room_service",
+      icon: ConciergeBell,
       image: "/kamar bawah.jpeg",
     },
   ];
@@ -50,32 +64,32 @@ export default function FacilitiesPage() {
     {
       title: "Paket Dekorasi Romantis / Ulang Tahun",
       desc: "Penataan dekorasi balon, kelopak bunga, lampu hias, & ucapan khusus untuk merayakan momen spesial.",
-      icon: "cake",
+      icon: Cake,
     },
     {
       title: "Peralatan & Perlengkapan Barbeque Grill",
       desc: "Penyediaan panggangan outdoor, arang, bumbu racikan, dan persiapan area BBQ malam hari.",
-      icon: "local_fire_department",
+      icon: Flame,
     },
     {
       title: "Sarapan Spesial Pilihan",
       desc: "Hidangan sarapan hangat disajikan langsung di villa setiap pagi sesuai selera Anda, dengan pilihan menu yang menyegarkan dan family-friendly.",
-      icon: "restaurant_menu",
+      icon: UtensilsCrossed,
     },
     {
       title: "Layanan Private Chef & Dining",
       desc: "Koki pribadi untuk memasak hidangan istimewa langsung di dapur mansion.",
-      icon: "skillet",
+      icon: ChefHat,
     },
     {
       title: "Penjemputan & Antar Jemput (Shuttle)",
       desc: "Layanan transportasi privat menuju stasiun, bandara, atau destinasi wisata pilihan.",
-      icon: "directions_car",
+      icon: Car,
     },
     {
       title: "Paket Spa & Relaxation in Villa",
       desc: "Pijat tradisional dan refleksi relaksasi langsung di dalam kenyamanan unit villa Anda.",
-      icon: "spa",
+      icon: Sparkles,
     },
   ];
 
@@ -107,7 +121,9 @@ export default function FacilitiesPage() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-            {mainFacilities.map((fac, idx) => (
+            {mainFacilities.map((fac, idx) => {
+              const Icon = fac.icon;
+              return (
               <div
                 key={idx}
                 className="bg-white border border-outline/10 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 group"
@@ -120,7 +136,7 @@ export default function FacilitiesPage() {
                   />
                   <div className="absolute inset-0 bg-black/20 pointer-events-none"></div>
                   <span className="absolute top-4 right-4 bg-primary text-white p-2 rounded-lg shadow-md flex items-center justify-center">
-                    <span className="material-symbols-outlined text-lg">{fac.icon}</span>
+                    <Icon className="w-4 h-4" />
                   </span>
                 </div>
                 <div className="p-6 space-y-2">
@@ -132,7 +148,8 @@ export default function FacilitiesPage() {
                   </p>
                 </div>
               </div>
-            ))}
+              );
+            })}
           </div>
         </div>
 
@@ -151,13 +168,15 @@ export default function FacilitiesPage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {addonServices.map((addon, idx) => (
+            {addonServices.map((addon, idx) => {
+              const Icon = addon.icon;
+              return (
               <div
                 key={idx}
                 className="bg-white p-6 rounded-2xl border border-outline/10 shadow-sm flex items-start gap-5 hover:border-tertiary/50 transition-colors"
               >
                 <div className="w-12 h-12 rounded-xl bg-tertiary/10 text-tertiary flex items-center justify-center flex-shrink-0">
-                  <span className="material-symbols-outlined text-2xl">{addon.icon}</span>
+                  <Icon className="w-6 h-6" />
                 </div>
                 <div className="space-y-1">
                   <h4 className="font-headline text-lg text-primary font-semibold">
@@ -168,7 +187,8 @@ export default function FacilitiesPage() {
                   </p>
                 </div>
               </div>
-            ))}
+              );
+            })}
           </div>
 
           <div className="pt-6 text-center">

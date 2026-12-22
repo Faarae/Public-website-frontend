@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import { BedDouble, Maximize2, ShowerHead } from "lucide-react";
 import PublicNavbar from "@/components/PublicNavbar";
 import PublicFooter from "@/components/PublicFooter";
 import SkeletonImage from "@/components/SkeletonImage";
@@ -96,15 +97,15 @@ export default function AccommodationPage() {
                   {/* Features row */}
                   <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4 pt-4 border-t border-outline/10 text-on-surface-variant">
                     <div className="flex items-center gap-2">
-                      <span className="material-symbols-outlined text-primary text-lg">bed</span>
+                      <BedDouble className="w-4 h-4 text-primary shrink-0" />
                       <span className="font-label text-xs font-semibold">{villa.bedrooms} Kamar Tidur</span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <span className="material-symbols-outlined text-primary text-lg">shower</span>
+                      <ShowerHead className="w-4 h-4 text-primary shrink-0" />
                       <span className="font-label text-xs font-semibold">{villa.bathrooms} K. Mandi</span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <span className="material-symbols-outlined text-primary text-lg">square_foot</span>
+                      <Maximize2 className="w-4 h-4 text-primary shrink-0" />
                       <span className="font-label text-xs font-semibold">{villa.areaSize} m² Luas</span>
                     </div>
                   </div>

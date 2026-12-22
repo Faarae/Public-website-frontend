@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { ExternalLink, Mail, MapPin, MessageCircle, Share2, X } from "lucide-react";
 
 type LegalModalType = "privacy" | "terms" | null;
 
@@ -10,8 +11,8 @@ export default function PublicFooter() {
   const [legalModal, setLegalModal] = useState<LegalModalType>(null);
 
   const googleMapsUrl = "https://maps.google.com/?q=3.5984507683274427,98.61450517411738";
-  const whatsappUrl = "https://wa.me/6282179366767";
-  const emailUrl = "mailto:g4aproject@gmail.com";
+  const whatsappUrl = "https://wa.me/6281375190508";
+  const emailUrl = "mailto:qu2mirza@gmail.com";
   const instagramUrl = "https://instagram.com/ghiffar.64";
 
   return (
@@ -35,7 +36,7 @@ export default function PublicFooter() {
               className="inline-flex items-center gap-2 bg-primary text-on-primary border border-primary shadow-sm px-6 py-3 rounded-lg text-xs font-label uppercase tracking-widest font-semibold hover:bg-tertiary hover:border-tertiary active:scale-95 transition-all duration-300"
             >
               <span>Buka di Maps</span>
-              <span className="material-symbols-outlined text-sm">open_in_new</span>
+              <ExternalLink className="w-3.5 h-3.5" />
             </a>
           </div>
 
@@ -61,7 +62,7 @@ export default function PublicFooter() {
               className="absolute top-3 left-3 sm:top-4 sm:left-4 z-10 bg-white/95 backdrop-blur-md shadow-md px-3.5 sm:px-4 py-2.5 rounded-lg text-xs font-label text-primary font-semibold flex items-center gap-2 hover:bg-tertiary hover:text-white active:scale-95 transition-all duration-300"
             >
               <span>Buka di Google Maps</span>
-              <span className="material-symbols-outlined text-sm">open_in_new</span>
+              <ExternalLink className="w-3.5 h-3.5" />
             </a>
 
             {/* Embedded Google Maps iFrame */}
@@ -101,25 +102,25 @@ export default function PublicFooter() {
                 aria-label="Instagram @ghiffar.64"
                 title="Instagram @ghiffar.64"
               >
-                <span className="material-symbols-outlined text-base md:text-sm">share</span>
+                <Share2 className="w-4 h-4 md:w-3.5 md:h-3.5" />
               </a>
               <a
                 className="w-11 h-11 md:w-9 md:h-9 rounded-full border border-outline/20 flex items-center justify-center text-primary hover:bg-tertiary hover:text-white hover:border-tertiary active:scale-95 transition-all duration-300"
                 href={emailUrl}
-                aria-label="Email g4aproject@gmail.com"
-                title="Email: g4aproject@gmail.com"
+                aria-label="Email qu2mirza@gmail.com"
+                title="Email: qu2mirza@gmail.com"
               >
-                <span className="material-symbols-outlined text-base md:text-sm">mail</span>
+                <Mail className="w-4 h-4 md:w-3.5 md:h-3.5" />
               </a>
               <a
                 className="w-11 h-11 md:w-9 md:h-9 rounded-full border border-outline/20 flex items-center justify-center text-primary hover:bg-tertiary hover:text-white hover:border-tertiary active:scale-95 transition-all duration-300"
                 href={whatsappUrl}
                 target="_blank"
                 rel="noreferrer"
-                aria-label="WhatsApp 082179366767"
-                title="WhatsApp 082179366767"
+                aria-label="WhatsApp +62 813-7519-0508"
+                title="WhatsApp +62 813-7519-0508 (Mirza)"
               >
-                <span className="material-symbols-outlined text-base md:text-sm">chat</span>
+                <MessageCircle className="w-4 h-4 md:w-3.5 md:h-3.5" />
               </a>
               <a
                 className="w-11 h-11 md:w-9 md:h-9 rounded-full border border-outline/20 flex items-center justify-center text-primary hover:bg-tertiary hover:text-white hover:border-tertiary active:scale-95 transition-all duration-300"
@@ -129,7 +130,7 @@ export default function PublicFooter() {
                 aria-label="Google Maps lokasi d Zain al Mansion"
                 title="Google Maps"
               >
-                <span className="material-symbols-outlined text-base md:text-sm">location_on</span>
+                <MapPin className="w-4 h-4 md:w-3.5 md:h-3.5" />
               </a>
             </div>
           </div>
@@ -186,12 +187,12 @@ export default function PublicFooter() {
               </li>
               <li>
                 <a className="font-body text-sm text-on-surface-variant hover:text-primary transition-colors" href={whatsappUrl} target="_blank" rel="noreferrer">
-                  WA: 082179366767 (Ghiffar)
+                  WA: +62 813-7519-0508 (Mirza)
                 </a>
               </li>
               <li>
                 <a className="font-body text-sm text-on-surface-variant hover:text-primary transition-colors break-all" href={emailUrl}>
-                  Email: g4aproject@gmail.com
+                  Email: qu2mirza@gmail.com
                 </a>
               </li>
               <li>
@@ -264,7 +265,7 @@ export default function PublicFooter() {
                 onClick={() => setLegalModal(null)}
                 className="min-w-[40px] min-h-[40px] -mr-2 -mt-2 flex items-center justify-center rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors"
               >
-                <span className="material-symbols-outlined">close</span>
+                <X className="w-5 h-5" />
               </button>
             </div>
             <p className="font-body text-sm text-on-surface-variant leading-relaxed">

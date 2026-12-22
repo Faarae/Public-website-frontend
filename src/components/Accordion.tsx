@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { ChevronDown } from "lucide-react";
 
 export interface AccordionItem {
   id: string;
@@ -37,14 +38,12 @@ export default function Accordion({ items, defaultOpenId, className = "" }: Acco
               <span className="font-headline text-base sm:text-lg text-primary font-semibold leading-snug">
                 {item.question}
               </span>
-              <span
+              <ChevronDown
                 aria-hidden="true"
-                className={`material-symbols-outlined text-tertiary flex-shrink-0 transition-transform duration-300 ease-out ${
+                className={`w-5 h-5 text-tertiary flex-shrink-0 transition-transform duration-300 ease-out ${
                   isOpen ? "rotate-180" : "rotate-0"
                 }`}
-              >
-                expand_more
-              </span>
+              />
             </button>
             <div
               id={`accordion-panel-${item.id}`}
