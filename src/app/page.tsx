@@ -5,31 +5,41 @@ import Link from "next/link";
 import CanvasShader from "@/components/CanvasShader";
 import PublicNavbar from "@/components/PublicNavbar";
 import PublicFooter from "@/components/PublicFooter";
+import SkeletonImage from "@/components/SkeletonImage";
 
 export default function PublicHomePage() {
   useEffect(() => {
-    // Scroll reveal observer
+    // Scroll reveal observer (unobserve after reveal for smoother performance)
     const observerOptions = { threshold: 0.1 };
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           entry.target.classList.add("active");
+          observer.unobserve(entry.target);
         }
       });
     }, observerOptions);
 
     document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
 
-    // Scroll parallax listener
+    // Throttled scroll parallax listener (desktop-friendly, respects reduced motion)
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let ticking = false;
+    const parallax = document.querySelector(".parallax-bg") as HTMLElement | null;
+
     const handleScroll = () => {
-      const scrolled = window.pageYOffset;
-      const parallax = document.querySelector(".parallax-bg") as HTMLElement | null;
-      if (parallax) {
-        parallax.style.transform = `translateY(${scrolled * 0.4}px) scale(1.05)`;
-      }
+      if (prefersReducedMotion || !parallax || ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(() => {
+        const scrolled = window.scrollY;
+        if (scrolled <= window.innerHeight * 1.2) {
+          parallax.style.transform = `translate3d(0, ${scrolled * 0.35}px, 0) scale(1.05)`;
+        }
+        ticking = false;
+      });
     };
 
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => {
       observer.disconnect();
       window.removeEventListener("scroll", handleScroll);
@@ -46,39 +56,40 @@ export default function PublicHomePage() {
 
       {/* Hero Section (Using /villa.jpg) */}
       <section
-        className="relative h-screen w-full flex items-center justify-center overflow-hidden"
+        className="relative min-h-[100svh] w-full flex items-center justify-center overflow-hidden"
         id="home"
       >
         <div className="absolute inset-0 z-0">
-          <img
+          <SkeletonImage
+            loading="eager"
             className="w-full h-full object-cover scale-105 parallax-bg"
             alt="d Zain al Mansion Exterior View"
             src="/villa.jpg"
           />
-          <div className="absolute inset-0 bg-black/40"></div>
+          <div className="absolute inset-0 bg-black/40 pointer-events-none"></div>
         </div>
 
-        <div className="relative z-10 text-center px-6 md:px-0">
-          <h1 className="font-headline text-3xl md:text-6xl lg:text-[72px] text-white mb-8 max-w-4xl leading-tight font-normal drop-shadow-md">
+        <div className="relative z-10 text-center px-5 sm:px-6 md:px-0 pt-16 md:pt-0">
+          <h1 className="font-headline text-3xl sm:text-5xl md:text-6xl lg:text-[72px] text-white mb-8 max-w-4xl leading-tight font-normal drop-shadow-md">
             Temukan Ketenangan di <br /> d Zain al Mansion
           </h1>
-          <div className="flex flex-col md:flex-row gap-6 justify-center items-center">
+          <div className="flex flex-col sm:flex-row gap-4 sm:gap-6 justify-center items-center w-full sm:w-auto">
             <a
               href="#villa"
-              className="bg-white text-primary font-label text-xs tracking-widest px-10 py-4 hover:bg-tertiary hover:text-white active:scale-95 transition-all duration-300 rounded-md font-semibold shadow-lg"
+              className="w-full sm:w-auto bg-white text-primary font-label text-xs tracking-widest px-10 py-4 hover:bg-tertiary hover:text-white active:scale-95 transition-all duration-300 rounded-md font-semibold shadow-lg"
             >
               JELAJAHI VILLA
             </a>
             <a
               href="#kontak"
-              className="border border-white text-white font-label text-xs tracking-widest px-10 py-4 hover:bg-white hover:text-primary active:scale-95 transition-all duration-300 rounded-md font-semibold"
+              className="w-full sm:w-auto border border-white text-white font-label text-xs tracking-widest px-10 py-4 hover:bg-white hover:text-primary active:scale-95 transition-all duration-300 rounded-md font-semibold"
             >
               HUBUNGI KAMI
             </a>
           </div>
         </div>
 
-        <div className="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce">
+        <div className="absolute bottom-8 md:bottom-10 left-1/2 -translate-x-1/2 animate-bounce pointer-events-none">
           <span className="material-symbols-outlined text-white text-4xl">
             keyboard_arrow_down
           </span>
@@ -126,15 +137,15 @@ export default function PublicHomePage() {
       >
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-gutter items-center">
           <div className="md:col-span-7 reveal">
-            <Link href="/gallery" className="block relative group overflow-hidden rounded-2xl shadow-md cursor-pointer">
-              <img
-                className="w-full aspect-[4/5] object-cover transition-transform duration-700 group-hover:scale-110"
+            <Link href="/gallery" className="block relative group overflow-hidden rounded-2xl shadow-md cursor-pointer aspect-[4/5]">
+              <SkeletonImage
+                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                 alt="Interior Suasana Kamar d Zain al Mansion"
                 src="/kamar bawah.jpeg"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 p-8 flex flex-col justify-end text-white">
+              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-500 p-6 sm:p-8 flex flex-col justify-end text-white pointer-events-none">
                 <span className="font-label text-xs uppercase tracking-widest text-tertiary mb-1 font-bold">GALERI FOTO</span>
-                <h4 className="font-headline text-2xl font-semibold drop-shadow-md text-white">Kehangatan Kayu &amp; Kaca</h4>
+                <h4 className="font-headline text-xl sm:text-2xl font-semibold drop-shadow-md text-white">Kehangatan Kayu &amp; Kaca</h4>
                 <p className="font-body text-xs text-white/90 mt-2">Klik untuk membuka halaman galeri lengkap.</p>
               </div>
             </Link>
@@ -148,14 +159,10 @@ export default function PublicHomePage() {
               FILOSOFI KAMI
             </span>
             <h2 className="font-headline text-3xl md:text-4xl text-primary font-bold mb-6 leading-tight">
-              Arsitektur yang Bernapas dengan Alam
+              Oase Ketenangan di Jantung Kota Medan
             </h2>
             <p className="font-body text-base md:text-lg text-on-surface-variant mb-8 leading-relaxed">
-              d Zain al Mansion dirancang untuk menghadirkan harmoni sempurna antara
-              kemewahan modern dan keasrian alam tropis Lembang. Setiap sudut ruangan
-              adalah perayaan atas ketenangan, menggunakan material lokal
-              berkualitas tinggi untuk menciptakan pengalaman menginap yang tak
-              terlupakan.
+            d Zain al Mansion hadir sebagai oase ketenangan di jantung Kota Medan, memadukan privasi elegan dengan suasana hangat yang menenangkan. Setiap sudutnya dirancang untuk melepas penat dari hiruk-pikuk perkotaan, menghadirkan harmoni antara kenyamanan modern dan keteduhan yang membuat Anda merasa pulang ke rumah.
             </p>
             <Link
               className="font-label text-xs uppercase tracking-widest text-primary border-b-2 border-tertiary pb-1 hover:border-primary hover:text-tertiary transition-all font-bold inline-block"
@@ -190,28 +197,28 @@ export default function PublicHomePage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
             {/* Villa Card A */}
-            <div className="reveal group bg-surface-container-low p-6 rounded-2xl border border-outline/10 shadow-sm hover:shadow-md transition-all duration-300">
+            <div className="reveal group bg-surface-container-low p-5 sm:p-6 rounded-2xl border border-outline/10 shadow-sm hover:shadow-md transition-all duration-300">
               <Link href="/accommodation" className="block overflow-hidden mb-6 aspect-video relative rounded-xl cursor-pointer">
-                <img
+                <SkeletonImage
                   className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                  alt="Villa Aruna Kamar Atas"
+                  alt="Villa Zain Kamar Atas"
                   src="/kamar atas.jpeg"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 p-6 flex flex-col justify-end text-white">
+                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-500 p-5 sm:p-6 flex flex-col justify-end text-white pointer-events-none">
                   <span className="font-label text-[10px] uppercase tracking-widest text-tertiary font-bold">AKOMODASI</span>
-                  <h4 className="font-headline text-xl text-white font-bold drop-shadow-md">Villa Aruna Suite</h4>
+                  <h4 className="font-headline text-lg sm:text-xl text-white font-bold drop-shadow-md">Villa Zain Suite</h4>
                   <p className="font-body text-xs text-white/90 mt-1">Klik untuk membuka detail akomodasi lengkap.</p>
                 </div>
               </Link>
-              <div className="flex justify-between items-start mb-6">
+              <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-4 mb-6">
                 <div>
                   <h3 className="font-headline text-2xl text-primary mb-2 font-bold">
-                    Villa Aruna
+                    Villa Zain
                   </h3>
                   <p className="font-body text-sm text-on-surface-variant mb-4">
                     Pemandangan taman tropis yang luas dengan teras pribadi yang intim.
                   </p>
-                  <div className="flex gap-4">
+                  <div className="flex flex-wrap gap-4">
                     <div className="flex items-center gap-1.5 text-xs text-on-surface-variant font-bold">
                       <span className="material-symbols-outlined text-base text-tertiary">bed</span> 2 Kamar
                     </div>
@@ -220,7 +227,7 @@ export default function PublicHomePage() {
                     </div>
                   </div>
                 </div>
-                <div className="text-right">
+                <div className="sm:text-right shrink-0">
                   <p className="font-body font-bold text-lg text-primary">
                     Rp 4.500.000
                   </p>
@@ -230,7 +237,7 @@ export default function PublicHomePage() {
                 </div>
               </div>
               <Link
-                href="/book?villa=aruna"
+                href="/book?villa=zain"
                 className="block text-center w-full py-3.5 bg-primary text-on-primary font-label text-xs uppercase tracking-widest rounded-lg hover:bg-tertiary hover:text-white active:scale-95 transition-all duration-300 font-bold shadow-sm"
               >
                 PESAN SEKARANG
@@ -238,28 +245,28 @@ export default function PublicHomePage() {
             </div>
 
             {/* Villa Card B */}
-            <div className="reveal group bg-surface-container-low p-6 rounded-2xl border border-outline/10 shadow-sm hover:shadow-md transition-all duration-300" style={{ transitionDelay: "200ms" }}>
+            <div className="reveal group bg-surface-container-low p-5 sm:p-6 rounded-2xl border border-outline/10 shadow-sm hover:shadow-md transition-all duration-300" style={{ transitionDelay: "200ms" }}>
               <Link href="/accommodation" className="block overflow-hidden mb-6 aspect-video relative rounded-xl cursor-pointer">
-                <img
+                <SkeletonImage
                   className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                  alt="Villa Bhumi Kamar Bawah"
+                  alt="Villa Nina Kamar Bawah"
                   src="/kamar bawah.jpeg"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 p-6 flex flex-col justify-end text-white">
+                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-500 p-5 sm:p-6 flex flex-col justify-end text-white pointer-events-none">
                   <span className="font-label text-[10px] uppercase tracking-widest text-tertiary font-bold">AKOMODASI</span>
-                  <h4 className="font-headline text-xl text-white font-bold drop-shadow-md">Villa Bhumi Suite</h4>
+                  <h4 className="font-headline text-lg sm:text-xl text-white font-bold drop-shadow-md">Villa Nina Suite</h4>
                   <p className="font-body text-xs text-white/90 mt-1">Klik untuk membuka detail akomodasi lengkap.</p>
                 </div>
               </Link>
-              <div className="flex justify-between items-start mb-6">
+              <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-4 mb-6">
                 <div>
                   <h3 className="font-headline text-2xl text-primary mb-2 font-bold">
-                    Villa Bhumi
+                    Villa Nina
                   </h3>
                   <p className="font-body text-sm text-on-surface-variant mb-4">
                     Akses langsung ke kolam renang dengan ruang tamu konsep terbuka yang mewah.
                   </p>
-                  <div className="flex gap-4">
+                  <div className="flex flex-wrap gap-4">
                     <div className="flex items-center gap-1.5 text-xs text-on-surface-variant font-bold">
                       <span className="material-symbols-outlined text-base text-tertiary">bed</span> 2 Kamar
                     </div>
@@ -268,7 +275,7 @@ export default function PublicHomePage() {
                     </div>
                   </div>
                 </div>
-                <div className="text-right">
+                <div className="sm:text-right shrink-0">
                   <p className="font-body font-bold text-lg text-primary">
                     Rp 5.200.000
                   </p>
@@ -278,7 +285,7 @@ export default function PublicHomePage() {
                 </div>
               </div>
               <Link
-                href="/book?villa=bhumi"
+                href="/book?villa=nina"
                 className="block text-center w-full py-3.5 bg-primary text-on-primary font-label text-xs uppercase tracking-widest rounded-lg hover:bg-tertiary hover:text-white active:scale-95 transition-all duration-300 font-bold shadow-sm"
               >
                 PESAN SEKARANG
@@ -313,13 +320,13 @@ export default function PublicHomePage() {
 
         <div className="grid grid-cols-1 md:grid-cols-4 md:grid-rows-2 gap-gutter h-auto md:h-[750px]">
           {/* Main Sanctuary Card with HIGH CONTRAST BRIGHT EKSKLUSIF BADGE */}
-          <div className="md:col-span-2 md:row-span-2 bg-surface-container-high relative overflow-hidden group reveal rounded-2xl">
-            <img
+          <div className="md:col-span-2 md:row-span-2 bg-surface-container-high relative overflow-hidden group reveal rounded-2xl h-80 md:h-auto">
+            <SkeletonImage
               className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
               alt="Outdoor Sanctuary & Villa Exterior"
               src="/villa.jpg"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-transparent flex flex-col justify-end p-8 md:p-10 text-white">
+            <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-transparent flex flex-col justify-end p-6 sm:p-8 md:p-10 text-white pointer-events-none">
               {/* BRIGHT SOLID GOLD BADGE */}
               <div>
                 <span className="bg-amber-500 text-black font-label text-xs uppercase tracking-widest font-extrabold px-4 py-1.5 rounded-lg shadow-xl inline-block mb-3 border border-white/40">
@@ -340,12 +347,12 @@ export default function PublicHomePage() {
             className="bg-surface-container relative overflow-hidden group reveal rounded-2xl h-64 md:h-auto"
             style={{ transitionDelay: "100ms" }}
           >
-            <img
+            <SkeletonImage
               className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
               alt="Modern Designer Kitchen"
               src="/dapur.jpeg"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-transparent flex flex-col justify-end p-6 text-white">
+            <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-transparent flex flex-col justify-end p-6 text-white pointer-events-none">
               <span className="bg-amber-500 text-black font-label text-[10px] uppercase tracking-widest font-extrabold px-2.5 py-1 rounded shadow-lg inline-block mb-1 w-max">
                 DAPUR MEWAH
               </span>
@@ -359,12 +366,12 @@ export default function PublicHomePage() {
             className="bg-surface-container relative overflow-hidden group reveal rounded-2xl h-64 md:h-auto"
             style={{ transitionDelay: "200ms" }}
           >
-            <img
+            <SkeletonImage
               className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
               alt="Luxury Suite Bedroom"
               src="/kamar atas.jpeg"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-transparent flex flex-col justify-end p-6 text-white">
+            <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-transparent flex flex-col justify-end p-6 text-white pointer-events-none">
               <span className="bg-amber-500 text-black font-label text-[10px] uppercase tracking-widest font-extrabold px-2.5 py-1 rounded shadow-lg inline-block mb-1 w-max">
                 KAMAR MEWAH
               </span>
@@ -410,38 +417,38 @@ export default function PublicHomePage() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
-            <Link href="/gallery" className="block relative group h-[300px] bg-surface-container rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300">
-              <img
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+            <Link href="/gallery" className="block relative group h-[260px] sm:h-[300px] bg-surface-container rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300">
+              <SkeletonImage
                 src="/villa.jpg"
                 alt="d Zain al Mansion Exterior"
                 className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 p-6 flex flex-col justify-end text-white">
+              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-500 p-6 flex flex-col justify-end text-white pointer-events-none">
                 <span className="font-label text-[10px] font-bold uppercase tracking-widest text-tertiary">EKSTERIOR</span>
                 <h4 className="font-headline text-xl text-white font-bold drop-shadow-md">Arsitektur Tropis Modern</h4>
               </div>
             </Link>
 
-            <Link href="/gallery" className="block relative group h-[300px] bg-surface-container rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300">
-              <img
+            <Link href="/gallery" className="block relative group h-[260px] sm:h-[300px] bg-surface-container rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300">
+              <SkeletonImage
                 src="/kamar atas.jpeg"
                 alt="Kamar Utama Suite"
                 className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 p-6 flex flex-col justify-end text-white">
+              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-500 p-6 flex flex-col justify-end text-white pointer-events-none">
                 <span className="font-label text-[10px] font-bold uppercase tracking-widest text-tertiary">KAMAR TIDUR</span>
                 <h4 className="font-headline text-xl text-white font-bold drop-shadow-md">Upper Master Suite</h4>
               </div>
             </Link>
 
-            <Link href="/gallery" className="block relative group h-[300px] bg-surface-container rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300">
-              <img
+            <Link href="/gallery" className="block relative group h-[260px] sm:h-[300px] bg-surface-container rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300">
+              <SkeletonImage
                 src="/kamar bawah.jpeg"
                 alt="Pool Suite Lounge"
                 className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 p-6 flex flex-col justify-end text-white">
+              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-500 p-6 flex flex-col justify-end text-white pointer-events-none">
                 <span className="font-label text-[10px] font-bold uppercase tracking-widest text-tertiary">INTERIOR</span>
                 <h4 className="font-headline text-xl text-white font-bold drop-shadow-md">Poolside Lounge Suite</h4>
               </div>
@@ -450,8 +457,8 @@ export default function PublicHomePage() {
         </div>
       </section>
 
-      {/* Private Stay Experience Section (With FIXED Parallax Background Image) */}
-      <section className="relative py-24 md:py-32 bg-fixed bg-cover bg-center overflow-hidden" style={{ backgroundImage: `url('/villa.jpg')` }}>
+      {/* Private Stay Experience Section (mobile-safe bg-scroll, desktop bg-fixed) */}
+      <section className="relative py-20 md:py-32 bg-scroll md:bg-fixed bg-cover bg-center overflow-hidden" style={{ backgroundImage: `url('/villa.jpg')` }}>
         <div className="absolute inset-0 bg-black/65 backdrop-blur-[1px] z-0"></div>
 
         <div className="relative z-10 px-6 md:px-16 max-w-4xl mx-auto text-center reveal">
@@ -508,8 +515,8 @@ export default function PublicHomePage() {
             </h2>
           </div>
 
-          <div className="flex gap-6 md:gap-gutter overflow-x-auto pb-10 no-scrollbar snap-x snap-mandatory">
-            <div className="min-w-full md:min-w-[480px] bg-white p-8 md:p-12 snap-center reveal rounded-2xl border border-outline/10 shadow-sm">
+          <div className="flex gap-5 md:gap-gutter overflow-x-auto pb-6 no-scrollbar snap-x snap-mandatory -mx-5 px-5 sm:mx-0 sm:px-0">
+            <div className="min-w-[88%] sm:min-w-[400px] md:min-w-[460px] bg-white p-7 md:p-12 snap-center reveal rounded-2xl border border-outline/10 shadow-sm">
               <div className="flex text-tertiary mb-6">
                 {"★★★★★".split("").map((s, i) => (
                   <span
@@ -530,7 +537,7 @@ export default function PublicHomePage() {
             </div>
 
             <div
-              className="min-w-full md:min-w-[480px] bg-white p-8 md:p-12 snap-center reveal rounded-2xl border border-outline/10 shadow-sm"
+              className="min-w-[88%] sm:min-w-[400px] md:min-w-[460px] bg-white p-7 md:p-12 snap-center reveal rounded-2xl border border-outline/10 shadow-sm"
               style={{ transitionDelay: "200ms" }}
             >
               <div className="flex text-tertiary mb-6">
@@ -545,7 +552,7 @@ export default function PublicHomePage() {
                 ))}
               </div>
               <p className="font-body text-base text-on-surface mb-8 leading-relaxed font-medium">
-                &quot;Butler kami sangat membantu dan ramah. Villa Bhumi memberikan akses kolam renang yang fantastis. Pasti akan kembali lagi nanti!&quot;
+                &quot;Butler kami sangat membantu dan ramah. Villa Nina memberikan akses kolam renang yang fantastis. Pasti akan kembali lagi nanti!&quot;
               </p>
               <p className="font-label text-xs uppercase tracking-widest text-primary font-bold">
                 BUDI SANTOSO, JAKARTA
@@ -553,7 +560,7 @@ export default function PublicHomePage() {
             </div>
 
             <div
-              className="min-w-full md:min-w-[480px] bg-white p-8 md:p-12 snap-center reveal rounded-2xl border border-outline/10 shadow-sm"
+              className="min-w-[88%] sm:min-w-[400px] md:min-w-[460px] bg-white p-7 md:p-12 snap-center reveal rounded-2xl border border-outline/10 shadow-sm"
               style={{ transitionDelay: "400ms" }}
             >
               <div className="flex text-tertiary mb-6">

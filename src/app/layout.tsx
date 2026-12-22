@@ -4,7 +4,7 @@ import Providers from "./providers";
 
 export const metadata: Metadata = {
   title: "d Zain al Mansion | Kemewahan dalam Ketenangan",
-  description: "Arsitektur mewah dan ketenangan privat tropis di d Zain al Mansion.",
+  description: "Arsitektur mewah dan ketenangan privat tropis di jantung Kota Medan.",
 };
 
 export default function RootLayout({
@@ -14,10 +14,8 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="id" className="scroll-smooth">
-      <body className="bg-background text-on-background selection:bg-primary-fixed-dim selection:text-on-primary-fixed overflow-x-hidden font-body-md">
-        <Providers>
-          {children}
-        </Providers>
+      <body className="bg-background text-on-background selection:bg-tertiary/25 selection:text-primary overflow-x-hidden font-body antialiased">
+        <Providers>{children}</Providers>
       </body>
     </html>
   );
